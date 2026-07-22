@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async="async" data-cfasync="false" src="https://outrightphiladelphia.com/b6e8df1e29e49aafc26964e40d8623b4/invoke.js"></script>
+<div id="container-b6e8df1e29e49aafc26964e40d8623b4"></div>
+<meta charset="UTF-8">
+<title>Looking sweet. Feeling unstoppable. 💗✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    background:#000;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+.player-container{
+    width:100%;
+    height:100%;
+}
+
+video{
+    width:100%;
+    height:100%;
+    background:#000;
+    object-fit:contain;
+}
+
+/* Overlay */
+#continueOverlay{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(6px);
+    z-index:9998;
+}
+
+/* Continue Button */
+#continueBtn{
+    border:none;
+    border-radius:999px;
+    padding:18px 42px;
+    font-size:18px;
+    font-weight:700;
+    color:#fff;
+    cursor:pointer;
+
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+
+    box-shadow:
+        0 20px 50px rgba(79,70,229,.45),
+        0 8px 20px rgba(0,0,0,.35);
+
+    transition:all .25s ease;
+}
+
+#continueBtn:hover{
+    transform:scale(1.05);
+    box-shadow:
+        0 26px 60px rgba(79,70,229,.55),
+        0 12px 24px rgba(0,0,0,.4);
+}
+
+#continueBtn:active{
+    transform:scale(.98);
+}
+
+#continueBtn::before{
+    content:"▶";
+    margin-right:10px;
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div class="player-container">
+    <video id="video"
+        autoplay
+        muted
+        playsinline
+        controls
+        controlsList="nodownload noplaybackrate">
+    </video>
+</div>
+
+<div id="continueOverlay">
+    <button id="continueBtn">
+        Continue Watching
+    </button>
+</div>
+
+<script>
+const video = document.getElementById("video");
+const overlay = document.getElementById("continueOverlay");
+const continueBtn = document.getElementById("continueBtn");
+
+const params = new URLSearchParams(window.location.search);
+const VIDEO_ID = params.get("id");
+
+if (VIDEO_ID) {
+
+    const base = "https://cdn.videy.co/" + VIDEO_ID;
+
+    function loadVideo(src){
+        video.src = src;
+        video.load();
+    }
+
+    loadVideo(base + ".mp4");
+
+    video.onerror = () => {
+        if(!video.dataset.mov){
+            video.dataset.mov = "1";
+            loadVideo(base + ".mov");
+        }
+    };
+
+    /* Pause setelah 5 detik */
+    video.addEventListener("timeupdate", () => {
+        if (
+            video.currentTime >= 5 &&
+            !video.dataset.continueShown
+        ) {
+            video.dataset.continueShown = "1";
+
+            video.pause();
+            overlay.style.display = "flex";
+        }
+    });
+
+    /* Lanjutkan video */
+    continueBtn.addEventListener("click", () => {
+        overlay.style.display = "none";
+        video.play();
+    });
+
+} else {
+
+    document.body.innerHTML =
+        "<h2 style='color:white;text-align:center;padding-top:40px'>Video not found</h2>";
+
+}
+</script>
+
+<script src="https://outrightphiladelphia.com/67/4f/70/674f701e802a5c3641b3c87a54b9e4b7.js"></script>
+
+
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4965921,4,100,103,48,00011111']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4965921&101" alt="" border="0"></a></noscript>
+<!-- Histats.com  END  -->
